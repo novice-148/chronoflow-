@@ -1,0 +1,22 @@
+{
+  "name": "chronoflow",
+  "version": "2.0.0",
+  "description": "ChronoFlow College Timetable and Schedule Tracker Native App",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "electron .",
+    "cap:add:android": "npx cap add android",
+    "cap:sync": "npx cap sync",
+    "cap:open:android": "npx cap open android",
+    "build:apk": "npx cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/local-notifications": "^6.0.0"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0"
+  }
+}

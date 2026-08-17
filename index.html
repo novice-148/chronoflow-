@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0d14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ChronoFlow" />
+  <meta name="description" content="Professional college timetable schedule tracker & real-time cloud sync app" />
+  <title>ChronoFlow — College Timetable & Cloud Sync</title>
+  
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Top App Bar & Sync Indicator -->
+    <header class="top-nav-bar">
+      <div class="brand-title">
+        <span class="brand-dot"></span>
+        <span>ChronoFlow</span>
+      </div>
+
+      <button id="global-sync-pill" class="sync-status-pill" title="Cross-Device Cloud Sync">
+        <span class="sync-dot"></span>
+        <span class="sync-text">Pair Sync</span>
+      </button>
+    </header>
+
+    <!-- In-App Push Reminders & Alerts Queue -->
+    <div id="in-app-banner-container"></div>
+
+    <!-- Main Tab Views -->
+    <main id="main-content">
+      <!-- 1. Today View -->
+      <section id="view-today" class="tab-view active"></section>
+
+      <!-- 2. Timetable View -->
+      <section id="view-timetable" class="tab-view"></section>
+
+      <!-- 3. Adherence Checker View -->
+      <section id="view-checker" class="tab-view"></section>
+
+      <!-- 4. Schedule Editor View -->
+      <section id="view-editor" class="tab-view"></section>
+
+      <!-- 5. Settings View -->
+      <section id="view-settings" class="tab-view"></section>
+    </main>
+
+    <!-- Global Modal Container -->
+    <div id="global-modal" class="modal-container"></div>
+
+    <!-- Fullscreen Focus Mode / Pomodoro Study Timer Overlay -->
+    <div id="focus-overlay">
+      <div class="focus-top-bar">
+        <span class="focus-badge">⚡ FOCUS SESSION</span>
+        <button id="btn-focus-close" class="btn-close-focus" aria-label="Exit Focus Mode">✕</button>
+      </div>
+
+      <div class="focus-center-content">
+        <h2 class="focus-task-title">Deep Study Session</h2>
+        
+        <div class="focus-timer-ring-wrap">
+          <svg class="focus-timer-svg" viewBox="0 0 220 220">
+            <circle class="focus-ring-bg" cx="110" cy="110" r="96" />
+            <circle class="focus-ring-progress" cx="110" cy="110" r="96" />
+          </svg>
+          <div class="focus-time-display">25:00</div>
+        </div>
+      </div>
+
+      <div class="focus-controls-row">
+        <button id="btn-focus-toggle" class="btn-focus-secondary">Pause</button>
+        <button id="btn-focus-done" class="btn-focus-primary">✓ Complete</button>
+      </div>
+    </div>
+
+    <!-- Bottom Mobile Navigation Bar -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="today">
+        <span class="nav-icon">⚡</span>
+        <span class="nav-label">Today</span>
+      </button>
+
+      <button class="nav-item" data-tab="timetable">
+        <span class="nav-icon">🏛️</span>
+        <span class="nav-label">Timetable</span>
+      </button>
+
+      <button class="nav-item" data-tab="checker">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Checker</span>
+      </button>
+
+      <button class="nav-item" data-tab="editor">
+        <span class="nav-icon">✏️</span>
+        <span class="nav-label">Edit</span>
+      </button>
+
+      <button class="nav-item" data-tab="settings">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
